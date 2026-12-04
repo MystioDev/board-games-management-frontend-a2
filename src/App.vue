@@ -1,7 +1,6 @@
 <script setup>
-import GamesManagment from './components/GamesManagment.vue';
-
+import GamesManagment from "./components/GamesManagment.vue";
 </script>
 <template>
-<GamesManagment/>
+  <GamesManagment />
 </template>
