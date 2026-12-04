@@ -1,50 +1,71 @@
 <script setup>
-import { getGames } from '../api/games';
+import { createGames, deleteGames, getGames } from "../api/games";
 </script>
 <script>
-    export default{
-        name:"GamesManagment",
-        data(){
-            return{
-                games:[],
-                newGame:{
-                    title:"",
-                    category:"",
-                    image:"",
-                    isAvailable:false,
-                }
-            }
-        },
-        methods:{
-            async loadGames(){
-             this.games=await getGames()
-            }
-        },
-        mounted(){
-            this.loadGames()
-        }
-    }
+export default {
+  name: "GamesManagment",
+  data() {
+    return {
+      games: [],
+      newGame: {
+        title: "",
+        category: "",
+        image: "",
+        isAvailable: false,
+      },
+    };
+  },
+  methods: {
+    async loadGames() {
+      this.games = await getGames();
+    },
+    async addGames() {
+      await createGames(this.newGame);
+      this.loadGames();
+    },
+    async destroyGames(id) {
+      await deleteGames(id);
+      this.loadGames();
+    },
+  },
+  mounted() {
+    this.loadGames();
+  },
+};
 </script>
 <template>
-<table>
+  <form @submit.prevent="addGames">
+    <label for="title">Title:</label>
+    <input v-model="newGame.title" required type="text" name="title" />
+    <label for="category">Category:</label>
+    <input v-model="newGame.category" required type="text" name="category" />
+    <label for="image">Image:</label>
+    <input v-model="newGame.image" required type="text" name="image" />
+    <label for="isAvailable">Elérhető-e?</label>
+    <input v-model="newGame.isAvailable" type="checkbox" name="isAvailable" />
+
+    <button type="submit">+Játék hozzáadása</button>
+  </form>
+  <table>
     <thead>
-        <tr>
-            <th>Id</th>
-            <th>Title</th>
-            <th>category</th>
-            <th>Image</th>
-            <th>IsAvailable</th>
-        </tr>
+      <tr>
+        <th>Id</th>
+        <th>Title</th>
+        <th>category</th>
+        <th>Image</th>
+        <th>IsAvailable</th>
+        <th>Műveletek</th>
+      </tr>
     </thead>
     <tbody>
-        <tr v-for="game in games" :key="game.id">
-            <td>{{ game.id }}</td>
-            <td>{{ game.title }}</td>
-            <td>{{ game.category }}</td>
-            <td><img :src="game.image" alt=""></td>
-            <td>{{ game.isAvailable ? "Elérhető" : "Nem elérhető" }}</td>
-        </tr>
+      <tr v-for="game in games" :key="game.id">
+        <td>{{ game.id }}</td>
+        <td>{{ game.title }}</td>
+        <td>{{ game.category }}</td>
+        <td><img :src="game.image" alt="" class="h-100"/></td>
+        <td>{{ game.isAvailable ? "Elérhető" : "Nem elérhető" }}</td>
+        <td><button @click="destroyGames(game.id)">Destroy</button></td>
+      </tr>
     </tbody>
-</table>
-
+  </table>
 </template>
